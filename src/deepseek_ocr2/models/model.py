@@ -152,8 +152,10 @@ class DeepseekOCR2DummyInputsBuilder(
         max_image_size = self.info.get_image_size_with_most_features()
 
         if "<image>" in PROMPT:
+            # 使用 info.get_hf_processor() 获取已初始化的处理器实例
+            processor = self.info.get_hf_processor()
             return {
-                "image": DeepseekOCR2Processor().tokenize_with_images(
+                "image": processor.tokenize_with_images(
                     images=self._get_dummy_images(
                         width=max_image_size.width,
                         height=max_image_size.height,
